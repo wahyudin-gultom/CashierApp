@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CashierApp._06_Views.CartSummary"
+             xmlns:vm="clr-namespace:CashierApp._04_ViewModels"
+             Title="Rangkuman Keranjang">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <CollectionView ItemsSource="{Binding CartItems}">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="2" />
+                </CollectionView.ItemsLayout>
+                
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="10" Margin="0,0,0,15" BorderColor="Gray">
+                            <VerticalStackLayout Spacing="10">
+                                <Label Text="{Binding Name}" FontSize="18"/>
+                                <Label Text="{Binding Quantity, StringFormat='Qty: {0}'}"/>
+                                <Label Text="{Binding Price, StringFormat='Price: {0:C}'}"/>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Label Text="{Binding TotalPrice, StringFormat='Price: {0:C}'}"/>
+            <Button Text="Go Back" Command="{Binding GoBackCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+    
+</ContentPage>
